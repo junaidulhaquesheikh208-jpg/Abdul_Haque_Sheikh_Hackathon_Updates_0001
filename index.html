@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Physical AI & Humanoid Robotics Interactive Textbook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #1e293b;
+            --text-light: #f1f5f9;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --gradient-6: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0V100H1000V0S750,100 500,100 0,0 0,0Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: 100% 100px;
+            background-position: bottom;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #fff, #dbeafe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-info {
+            text-align: left;
+        }
+
+        .profile-info h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .student-id {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-tab {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-tab:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Chapter Cards */
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .chapter-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .chapter-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .chapter-content {
+            padding: 1.5rem;
+        }
+
+        .chapter-number {
+            display: inline-block;
+            background: var(--gradient-1);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .chapter-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .chapter-description {
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        /* Chapter Content */
+        .chapter-detail {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .chapter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .back-button {
+            padding: 0.8rem 1.5rem;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .content-wrapper {
+            position: relative;
+        }
+
+        .read-aloud-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--gradient-2);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .read-aloud-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.4);
+        }
+
+        .read-aloud-btn.playing {
+            background: var(--gradient-5);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .section-content {
+            margin-bottom: 2rem;
+            padding-right: 50px;
+            position: relative;
+        }
+
+        .section-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .section-content h3 {
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--secondary-color);
+        }
+
+        .section-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: #475569;
+        }
+
+        .section-content ul, .section-content ol {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+
+        .section-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+
+        .interactive-element {
+            background: #f0f9ff;
+            border: 2px solid #bae6fd;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        /* Voice Assistant Panel */
+        .voice-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 350px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            overflow: hidden;
+            transform: translateX(400px);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .voice-panel.active {
+            transform: translateX(0);
+        }
+
+        .voice-header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .voice-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .voice-controls {
+            padding: 1.5rem;
+        }
+
+        .voice-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: #f8fafc;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .voice-option:hover {
+            background: #f1f5f9;
+        }
+
+        .voice-option.active {
+            border-color: var(--primary-color);
+            background: #dbeafe;
+        }
+
+        .voice-slider {
+            width: 100%;
+            margin: 1rem 0;
+            -webkit-appearance: none;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .voice-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .voice-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .voice-btn {
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .voice-btn.play {
+            background: var(--gradient-4);
+            color: white;
+        }
+
+        .voice-btn.pause {
+            background: var(--gradient-5);
+            color: white;
+        }
+
+        .voice-btn.stop {
+            background: var(--gradient-2);
+            color: white;
+        }
+
+        .voice-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Chatbot */
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-3);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        .chatbot {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 400px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 998;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: scale(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .chatbot.active {
+            transform: scale(1);
+        }
+
+        .chat-header {
+            background: var(--gradient-6);
+            color: var(--text-dark);
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            padding: 0.8rem 1.2rem;
+            border-radius: 15px;
+            max-width: 80%;
+            word-wrap: break-word;
+            animation: messageIn 0.3s ease;
+        }
+
+        @keyframes messageIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .message.assistant {
+            align-self: flex-start;
+            background: #f1f5f9;
+            color: var(--text-dark);
+        }
+
+        .chat-input {
+            padding: 1.2rem 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .chat-input button {
+            padding: 0.8rem 1.5rem;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: var(--primary-color);
+            transform: scale(1.3);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            background: var(--gradient-1);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .chapters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .voice-panel {
+                width: calc(100% - 40px);
+                right: 20px;
+            }
+
+            .chatbot {
+                width: calc(100% - 40px);
+                right: 20px;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <h1>🤖 Physical AI & Humanoid Robotics</h1>
+            <p class="subtitle">An Interactive Textbook with AI Assistant</p>
+            
+            <div class="profile-section">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhv37m1iwuPRku5jS47P0YRlcCSMcsNfAoOZYEQYRWfNKFu82D32db_gmdq-YXpxVFi3BKHImARpSnwGKrJ-jbcuWu1Q3RsT8pzd14THqWZ_xbniqVl3MINM7UGoyCvk-SWAZBWihEsDAdV8xexZ3GnS52D_sDcUPAZ80ax8_MLY6fvjgQrPZuDLiLQ2-g/s320/abdul_haque_sheikh_linkeddin_profiles_images_only_0001.jpeg" 
+                     alt="Abdul Haque Sheikh" 
+                     class="profile-image"
+                     onclick="cycleProfileImage()">
+                <div class="profile-info">
+                    <h2>Abdul Haque Sheikh</h2>
+                    <p class="student-id">🎓 GIAIC Student ID: 000459489</p>
+                    <p>Physical AI & Robotics Specialist</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showSection('chapters')">
+                <i class="fas fa-book"></i> Chapters
+            </div>
+            <div class="nav-tab" onclick="showSection('glossary')">
+                <i class="fas fa-graduation-cap"></i> Learning Resources
+            </div>
+            <div class="nav-tab" onclick="showSection('simulations')">
+                <i class="fas fa-robot"></i> Interactive Simulations
+            </div>
+            <div class="nav-tab" onclick="showSection('projects')">
+                <i class="fas fa-code"></i> Projects
+            </div>
+        </div>
+
+        <!-- Chapters Section -->
+        <div id="chapters" class="content-section active">
+            <div class="chapters-grid" id="chaptersGrid">
+                <!-- Chapters will be loaded here -->
+            </div>
+            <div class="progress-indicator" id="progressIndicator">
+                <!-- Progress dots will be added here -->
+            </div>
+        </div>
+
+        <!-- Glossary Section -->
+        <div id="glossary" class="content-section">
+            <div class="chapter-detail">
+                <h2>Learning Resources</h2>
+                <p>Additional materials and references for each chapter.</p>
+            </div>
+        </div>
+
+        <!-- Chapter Detail View -->
+        <div id="chapter-detail" class="content-section">
+            <div class="chapter-detail">
+                <div class="chapter-header">
+                    <button class="back-button" onclick="showSection('chapters')">
+                        <i class="fas fa-arrow-left"></i> Back to Chapters
+                    </button>
+                    <div id="chapter-title"></div>
+                </div>
+                <div id="chapter-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Assistant Panel -->
+    <div class="voice-panel" id="voicePanel">
+        <div class="voice-header">
+            <h3><i class="fas fa-robot"></i> AI Voice Assistant</h3>
+            <button class="voice-btn" onclick="toggleVoicePanel()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="voice-controls">
+            <div class="voice-option active" onclick="setVoice('male')">
+                <span><i class="fas fa-male"></i> Male Voice</span>
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="voice-option" onclick="setVoice('female')">
+                <span><i class="fas fa-female"></i> Female Voice</span>
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="voice-option" onclick="setVoice('neutral')">
+                <span><i class="fas fa-user"></i> Neutral Voice</span>
+                <i class="fas fa-check"></i>
+            </div>
+            
+            <div style="margin: 1.5rem 0;">
+                <label>Speech Speed: <span id="speedValue">1.0x</span></label>
+                <input type="range" min="0.5" max="2" step="0.1" value="1" class="voice-slider" id="speedSlider">
+            </div>
+            
+            <div class="voice-buttons">
+                <button class="voice-btn play" onclick="readCurrentSection()">
+                    <i class="fas fa-play"></i> Read
+                </button>
+                <button class="voice-btn pause" onclick="pauseReading()">
+                    <i class="fas fa-pause"></i> Pause
+                </button>
+                <button class="voice-btn stop" onclick="stopReading()">
+                    <i class="fas fa-stop"></i> Stop
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <button class="chatbot-toggle" onclick="toggleChatbot()">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <!-- Chatbot -->
+    <div class="chatbot" id="chatbot">
+        <div class="chat-header">
+            <h3><i class="fas fa-robot"></i> AI Learning Assistant</h3>
+            <button class="voice-btn" onclick="toggleChatbot()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message assistant">
+                Hello! I'm your AI assistant. How can I help you learn about Physical AI and Robotics today?
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Ask me anything..." onkeypress="handleChatInput(event)">
+            <button onclick="sendChatMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Created by Abdul Haque Sheikh | GIAIC Student ID: 000459489</p>
+        <p>© 2026 Physical AI & Robotics Interactive Textbook</p>
+    </footer>
+
+    <script>
+        // Textbook Data
+        const textbookData = {
+            chapters: [
+                {
+                    id: 1,
+                    title: "Introduction to Physical AI",
+                    subtitle: "Definition, scope, and key applications",
+                    color: "gradient-1",
+                    content: `
+                        <div class="section-content">
+                            <button class="read-aloud-btn" onclick="readSection(this)">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <h2>Chapter 1: Introduction to Physical AI</h2>
+                            <p>Physical AI represents the convergence of artificial intelligence with robotics, enabling intelligent systems to interact with and manipulate the physical world. This chapter explores the fundamental concepts, scope, and transformative applications of Physical AI.</p>
+                            
+                            <h3>1.1 What is Physical AI?</h3>
+                            <p>Physical AI goes beyond traditional software-based AI by incorporating:</p>
+                            <ul>
+                                <li><strong>Embodied Intelligence:</strong> AI systems with physical bodies</li>
+                                <li><strong>Sensorimotor Integration:</strong> Combining perception with action</li>
+                                <li><strong>Real-time Adaptation:</strong> Learning and adjusting in physical environments</li>
+                                <li><strong>Autonomous Operation:</strong> Independent decision-making and movement</li>
+                            </ul>
+                            
+                            <div class="interactive-element">
+                                <h4>Interactive Example: AI Perception Pipeline</h4>
+                                <p>Click the buttons below to simulate how Physical AI processes environmental data:</p>
+                                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                                    <button onclick="simulatePerception('camera')" style="padding: 0.5rem 1rem; background: var(--primary-color); color: white; border: none; border-radius: 5px;">Camera Input</button>
+                                    <button onclick="simulatePerception('lidar')" style="padding: 0.5rem 1rem; background: var(--secondary-color); color: white; border: none; border-radius: 5px;">LIDAR Scan</button>
+                                    <button onclick="simulatePerception('imu')" style="padding: 0.5rem 1rem; background: var(--accent-color); color: white; border: none; border-radius: 5px;">IMU Data</button>
+                                </div>
+                                <div id="perception-output" style="margin-top: 1rem; padding: 1rem; background: #f8fafc; border-radius: 5px; display: none;"></div>
+                            </div>
+                            
+                            <h3>1.2 Key Applications</h3>
+                            <p>Physical AI is revolutionizing multiple industries:</p>
+                            <ul>
+                                <li><strong>Healthcare:</strong> Surgical robots, rehabilitation assistants, patient monitoring</li>
+                                <li><strong>Manufacturing:</strong> Collaborative robots (cobots), quality inspection, assembly</li>
+                                <li><strong>Logistics:</strong> Warehouse automation, autonomous delivery, inventory management</li>
+                                <li><strong>Agriculture:</strong> Precision farming, autonomous harvesting, crop monitoring</li>
+                                <li><strong>Space Exploration:</strong> Planetary rovers, satellite maintenance, space station assistants</li>
+                            </ul>
+                            
+                            <h3>1.3 Core Technologies</h3>
+                            <p>The foundation of Physical AI includes:</p>
+                            <div class="code-block">
+                                // Example: Basic Physical AI Control Loop<br>
+                                while(robot_operational) {<br>
+                                &nbsp;&nbsp;sensor_data = read_sensors();<br>
+                                &nbsp;&nbsp;processed_data = ai_model.process(sensor_data);<br>
+                                &nbsp;&nbsp;decision = decision_engine.evaluate(processed_data);<br>
+                                &nbsp;&nbsp;actuator_command = generate_commands(decision);<br>
+                                &nbsp;&nbsp;execute_movement(actuator_command);<br>
+                                }
+                            </div>
+                            
+                            <h3>1.4 Challenges and Future Directions</h3>
+                            <p>Key challenges include:</p>
+                            <ul>
+                                <li>Safety and reliability in dynamic environments</li>
+                                <li>Energy efficiency for autonomous operation</li>
+                                <li>Human-robot collaboration and trust</li>
+                                <li>Ethical considerations and regulations</li>
+                                <li>Cross-domain knowledge transfer</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                {
+                    id: 2,
+                    title: "Humanoid Robotics Fundamentals",
+                    subtitle: "Mechanical design, actuators, and sensors",
+                    color: "gradient-2",
+                    content: `
+                        <div class="section-content">
+                            <button class="read-aloud-btn" onclick="readSection(this)">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <h2>Chapter 2: Humanoid Robotics Fundamentals</h2>
+                            <p>Humanoid robots represent the pinnacle of Physical AI, combining advanced mechanics with intelligent control systems. This chapter covers the fundamental principles of humanoid robot design and operation.</p>
+                            
+                            <h3>2.1 Mechanical Design Principles</h3>
+                            <p>Humanoid robot design involves:</p>
+                            <ul>
+                                <li><strong>Biomimicry:</strong> Mimicking human anatomy and movement</li>
+                                <li><strong>Kinematics:</strong> Study of motion without forces</li>
+                                <li><strong>Dynamics:</strong> Motion analysis considering forces and torques</li>
+                                <li><strong>Balance and Stability:</strong> Maintaining upright posture during movement</li>
+                            </ul>
+                            
+                            <div class="interactive-element">
+                                <h4>Robot Joint Simulation</h4>
+                                <p>Adjust the joint angles to see how it affects the robot's pose:</p>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                                    <div>
+                                        <label>Shoulder Pitch: <span id="shoulderValue">0°</span></label>
+                                        <input type="range" min="-90" max="90" value="0" class="voice-slider" oninput="updateJoint('shoulder', this.value)">
+                                    </div>
+                                    <div>
+                                        <label>Elbow Flex: <span id="elbowValue">0°</span></label>
+                                        <input type="range" min="0" max="135" value="0" class="voice-slider" oninput="updateJoint('elbow', this.value)">
+                                    </div>
+                                </div>
+                                <div style="margin-top: 1rem; padding: 1rem; background: #1e293b; color: white; border-radius: 5px; text-align: center;">
+                                    🤖 Current Pose: <span id="poseStatus">Neutral</span>
+                                </div>
+                            </div>
+                            
+                            <h3>2.2 Actuator Systems</h3>
+                            <p>Types of actuators used in humanoid robotics:</p>
+                            <ul>
+                                <li><strong>Electric Motors:</strong> Servo motors, stepper motors, brushless DC motors</li>
+                                <li><strong>Hydraulic Actuators:</strong> High-force applications, dynamic movements</li>
+                                <li><strong>Pneumatic Actuators:</strong> Compliant, safe human interaction</li>
+                                <li><strong>Artificial Muscles:</strong> Pneumatic artificial muscles (PAMs), shape memory alloys</li>
+                            </ul>
+                            
+                            <h3>2.3 Sensor Systems</h3>
+                            <p>Essential sensors for humanoid operation:</p>
+                            <div class="code-block">
+                                // Sensor Fusion Example<br>
+                                class HumanoidSensors {<br>
+                                &nbsp;&nbsp;constructor() {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;this.imu = new IMU(); // Inertial Measurement Unit<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;this.cameras = [new Camera()]; // Stereo vision<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;this.lidar = new LiDAR(); // 3D mapping<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;this.force_torque = new ForceTorqueSensor();<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;this.touch_sensors = new TouchSensorArray();<br>
+                                &nbsp;&nbsp;}<br>
+                                &nbsp;&nbsp;get_pose() {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;return this.fuse_sensor_data();<br>
+                                &nbsp;&nbsp;}<br>
+                                }
+                            </div>
+                            
+                            <h3>2.4 Control Architectures</h3>
+                            <p>Different approaches to robot control:</p>
+                            <ul>
+                                <li><strong>Hierarchical Control:</strong> Layered decision-making</li>
+                                <li><strong>Behavior-Based Control:</strong> Emergent behaviors from simple rules</li>
+                                <li><strong>Impedance Control:</strong> Regulating interaction forces</li>
+                                <li><strong>Learning-Based Control:</strong> AI-driven adaptation</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                {
+                    id: 3,
+                    title: "ROS 2 Fundamentals",
+                    subtitle: "Architecture, nodes, topics, and services",
+                    color: "gradient-3",
+                    content: `
+                        <div class="section-content">
+                            <button class="read-aloud-btn" onclick="readSection(this)">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <h2>Chapter 3: ROS 2 Fundamentals</h2>
+                            <p>ROS 2 (Robot Operating System 2) is the industry-standard framework for building robotic applications. This chapter covers its architecture, core concepts, and practical implementation.</p>
+                            
+                            <h3>3.1 ROS 2 Architecture</h3>
+                            <p>Key components of ROS 2:</p>
+                            <ul>
+                                <li><strong>Nodes:</strong> Independent processes that perform computation</li>
+                                <li><strong>Topics:</strong> Named buses for exchanging messages</li>
+                                <li><strong>Services:</strong> Request-response communication pattern</li>
+                                <li><strong>Actions:</strong> Long-running tasks with feedback</li>
+                                <li><strong>Parameters:</strong> Configuration values for nodes</li>
+                            </ul>
+                            
+                            <div class="interactive-element">
+                                <h4>ROS 2 Communication Simulator</h4>
+                                <p>Visualize how different ROS 2 components communicate:</p>
+                                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+                                    <div style="padding: 1rem; background: #dbeafe; border-radius: 5px; text-align: center;">
+                                        <strong>Perception Node</strong><br>
+                                        <small>Publishes: /camera/image</small>
+                                    </div>
+                                    <div style="padding: 1rem; background: #dbeafe; border-radius: 5px; text-align: center;">
+                                        <strong>Planning Node</strong><br>
+                                        <small>Subscribes: /camera/image</small>
+                                    </div>
+                                    <div style="padding: 1rem; background: #dbeafe; border-radius: 5px; text-align: center;">
+                                        <strong>Control Node</strong><br>
+                                        <small>Publishes: /cmd_vel</small>
+                                    </div>
+                                </div>
+                                <button onclick="simulateROSTopic()" style="margin-top: 1rem; padding: 0.5rem 1rem; background: var(--primary-color); color: white; border: none; border-radius: 5px; width: 100%;">
+                                    Simulate Topic Communication
+                                </button>
+                                <div id="ros-simulation" style="margin-top: 1rem; padding: 1rem; background: #f8fafc; border-radius: 5px; display: none;"></div>
+                            </div>
+                            
+                            <h3>3.2 Creating a ROS 2 Package</h3>
+                            <div class="code-block">
+                                # Create a new ROS 2 workspace<br>
+                                mkdir -p ~/ros2_ws/src<br>
+                                cd ~/ros2_ws/src<br>
+                                <br>
+                                # Create a new package<br>
+                                ros2 pkg create my_robot --build-type ament_cmake<br>
+                                <br>
+                                # Build the package<br>
+                                cd ~/ros2_ws<br>
+                                colcon build<br>
+                                <br>
+                                # Source the workspace<br>
+                                source install/setup.bash
+                            </div>
+                            
+                            <h3>3.3 Writing a Simple Publisher</h3>
+                            <div class="code-block">
+                                #!/usr/bin/env python3<br>
+                                import rclpy<br>
+                                from rclpy.node import Node<br>
+                                from std_msgs.msg import String<br>
+                                <br>
+                                class SimplePublisher(Node):<br>
+                                &nbsp;&nbsp;def __init__(self):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;super().__init__('simple_publisher')<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.publisher = self.create_publisher(String, 'chatter', 10)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;timer_period = 1.0 # seconds<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.timer = self.create_timer(timer_period, self.timer_callback)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.count = 0<br>
+                                <br>
+                                &nbsp;&nbsp;def timer_callback(self):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;msg = String()<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;msg.data = f'Hello World: {self.count}'<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.publisher.publish(msg)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.get_logger().info(f'Publishing: "{msg.data}"')<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.count += 1<br>
+                                <br>
+                                def main(args=None):<br>
+                                &nbsp;&nbsp;rclpy.init(args=args)<br>
+                                &nbsp;&nbsp;simple_publisher = SimplePublisher()<br>
+                                &nbsp;&nbsp;rclpy.spin(simple_publisher)<br>
+                                &nbsp;&nbsp;simple_publisher.destroy_node()<br>
+                                &nbsp;&nbsp;rclpy.shutdown()
+                            </div>
+                            
+                            <h3>3.4 Best Practices</h3>
+                            <ul>
+                                <li>Use namespaces for organizing nodes</li>
+                                <li>Implement proper error handling</li>
+                                <li>Use QoS policies for reliable communication</li>
+                                <li>Follow ROS 2 naming conventions</li>
+                                <li>Implement unit tests for all nodes</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                {
+                    id: 4,
+                    title: "Digital Twin Simulation",
+                    subtitle: "Gazebo and NVIDIA Isaac Sim basics",
+                    color: "gradient-4",
+                    content: `
+                        <div class="section-content">
+                            <button class="read-aloud-btn" onclick="readSection(this)">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <h2>Chapter 4: Digital Twin Simulation</h2>
+                            <p>Digital twins create virtual replicas of physical systems, enabling safe testing, training, and optimization of robotic systems before real-world deployment.</p>
+                            
+                            <h3>4.1 What are Digital Twins?</h3>
+                            <p>A digital twin is a virtual representation that serves as the real-time digital counterpart of a physical object or process. Key benefits:</p>
+                            <ul>
+                                <li><strong>Safe Testing:</strong> Test dangerous scenarios without risk</li>
+                                <li><strong>Cost Reduction:</strong> Minimize physical prototyping</li>
+                                <li><strong>Performance Optimization:</strong> Fine-tune algorithms in simulation</li>
+                                <li><strong>Predictive Maintenance:</strong> Identify issues before they occur</li>
+                            </ul>
+                            
+                            <div class="interactive-element">
+                                <h4>Digital Twin Environment Builder</h4>
+                                <p>Configure a simulated environment for robot testing:</p>
+                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+                                    <div>
+                                        <label>Environment Type:</label>
+                                        <select id="envType" onchange="updateSimulation()" style="width: 100%; padding: 0.5rem; border: 2px solid #e2e8f0; border-radius: 5px;">
+                                            <option value="indoor">Indoor Office</option>
+                                            <option value="outdoor">Outdoor Terrain</option>
+                                            <option value="factory">Factory Floor</option>
+                                            <option value="lab">Research Lab</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label>Robot Model:</label>
+                                        <select id="robotModel" onchange="updateSimulation()" style="width: 100%; padding: 0.5rem; border: 2px solid #e2e8f0; border-radius: 5px;">
+                                            <option value="humanoid">Humanoid Robot</option>
+                                            <option value="mobile">Mobile Robot</option>
+                                            <option value="manipulator">Manipulator Arm</option>
+                                            <option value="drone">Aerial Drone</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div id="simulation-preview" style="margin-top: 1rem; padding: 2rem; background: #1e293b; color: white; border-radius: 5px; text-align: center; min-height: 150px; display: flex; align-items: center; justify-content: center;">
+                                    <div>
+                                        <i class="fas fa-robot fa-3x"></i>
+                                        <p style="margin-top: 0.5rem;">Simulation Environment Ready</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h3>4.2 Gazebo Fundamentals</h3>
+                            <p>Gazebo is an open-source 3D robotics simulator that offers:</p>
+                            <div class="code-block">
+                                # Launch a Gazebo world with a robot<br>
+                                ros2 launch gazebo_ros gazebo.launch.py world:=my_world.world<br>
+                                <br>
+                                # Spawn a robot model<br>
+                                ros2 service call /spawn_entity gazebo_msgs/srv/SpawnEntity \<br>
+                                "{name: 'my_robot', xml: '$(cat my_robot.urdf)'}"
+                            </div>
+                            
+                            <h3>4.3 NVIDIA Isaac Sim</h3>
+                            <p>NVIDIA Isaac Sim provides advanced simulation capabilities:</p>
+                            <ul>
+                                <li><strong>Photorealistic Rendering:</strong> High-fidelity visuals</li>
+                                <li><strong>Physics Accuracy:</strong> Realistic physical interactions</li>
+                                <li><strong>Sensor Simulation:</strong> Camera, LIDAR, IMU, etc.</li>
+                                <li><strong>AI Training:</strong> Reinforcement learning environments</li>
+                            </ul>
+                            
+                            <h3>4.4 Simulation Workflow</h3>
+                            <p>Typical simulation workflow:</p>
+                            <ol>
+                                <li>Model the robot using URDF or SDF</li>
+                                <li>Create the environment with obstacles and features</li>
+                                <li>Define sensor configurations and placements</li>
+                                <li>Implement control algorithms</li>
+                                <li>Run simulation and collect data</li>
+                                <li>Analyze performance and iterate</li>
+                            </ol>
+                        </div>
+                    `
+                },
+                {
+                    id: 5,
+                    title: "Vision-Language-Action Systems",
+                    subtitle: "VLA architecture and integration",
+                    color: "gradient-5",
+                    content: `
+                        <div class="section-content">
+                            <button class="read-aloud-btn" onclick="readSection(this)">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <h2>Chapter 5: Vision-Language-Action Systems</h2>
+                            <p>VLA systems combine computer vision, natural language processing, and robotic control to create robots that can understand their environment through vision, process commands in natural language, and execute appropriate actions.</p>
+                            
+                            <h3>5.1 VLA Architecture Overview</h3>
+                            <p>The VLA pipeline consists of three main components:</p>
+                            <ul>
+                                <li><strong>Vision Module:</strong> Processes visual input from cameras</li>
+                                <li><strong>Language Module:</strong> Understands and generates natural language</li>
+                                <li><strong>Action Module:</strong> Plans and executes physical actions</li>
+                            </ul>
+                            
+                            <div class="interactive-element">
+                                <h4>VLA Command Interpreter</h4>
+                                <p>Try giving commands to the VLA system:</p>
+                                <div style="margin-top: 1rem;">
+                                    <input type="text" id="vlaCommand" placeholder="e.g., 'Pick up the red block'" style="width: 100%; padding: 0.8rem; border: 2px solid #e2e8f0; border-radius: 5px; margin-bottom: 1rem;">
+                                    <button onclick="processVLACommand()" style="width: 100%; padding: 0.8rem; background: var(--primary-color); color: white; border: none; border-radius: 5px;">
+                                        Process Command
+                                    </button>
+                                </div>
+                                <div id="vla-output" style="margin-top: 1rem; padding: 1rem; background: #f8fafc; border-radius: 5px; display: none;"></div>
+                            </div>
+                            
+                            <h3>5.2 Vision Processing</h3>
+                            <p>Key computer vision tasks for robotics:</p>
+                            <div class="code-block">
+                                import cv2<br>
+                                import torch<br>
+                                from transformers import CLIPProcessor, CLIPModel<br>
+                                <br>
+                                class VisionProcessor:<br>
+                                &nbsp;&nbsp;def __init__(self):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32")<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")<br>
+                                <br>
+                                &nbsp;&nbsp;def describe_scene(self, image):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# Process image and generate description<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;inputs = self.processor(<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text=["a photo of"],<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;images=image,<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return_tensors="pt",<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;padding=True<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;outputs = self.model(**inputs)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;return outputs
+                            </div>
+                            
+                            <h3>5.3 Language Understanding</h3>
+                            <p>Natural language processing for robotics involves:</p>
+                            <ul>
+                                <li>Intent recognition from verbal commands</li>
+                                <li>Entity extraction (objects, locations, actions)</li>
+                                <li>Context understanding and memory</li>
+                                <li>Multi-modal reasoning</li>
+                            </ul>
+                            
+                            <h3>5.4 Action Planning and Execution</h3>
+                            <p>Translating language commands into actions:</p>
+                            <ol>
+                                <li>Parse command into structured representation</li>
+                                <li>Match entities to objects in the environment</li>
+                                <li>Generate action sequence using planning algorithms</li>
+                                <li>Execute actions with feedback loops</li>
+                                <li>Monitor execution and adjust as needed</li>
+                            </ol>
+                        </div>
+                    `
+                },
+                {
+                    id: 6,
+                    title: "Capstone: AI-Robot Pipeline",
+                    subtitle: "End-to-end project implementation",
+                    color: "gradient-6",
+                    content: `
+                        <div class="section-content">
+                            <button class="read-aloud-btn" onclick="readSection(this)">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <h2>Chapter 6: Capstone - AI-Robot Pipeline</h2>
+                            <p>This capstone project integrates all concepts from previous chapters to build a complete AI-robot system capable of understanding its environment, processing commands, and executing complex tasks autonomously.</p>
+                            
+                            <h3>6.1 Project Overview</h3>
+                            <p>Build a humanoid robot that can:</p>
+                            <ul>
+                                <li>Navigate through unknown environments</li>
+                                <li>Recognize and manipulate objects</li>
+                                <li>Understand and execute verbal commands</li>
+                                <li>Learn from interactions and improve performance</li>
+                                <li>Collaborate with humans on complex tasks</li>
+                            </ul>
+                            
+                            <div class="interactive-element">
+                                <h4>Capstone Project Builder</h4>
+                                <p>Configure your robot's capabilities:</p>
+                                <div style="margin-top: 1rem;">
+                                    <div style="margin-bottom: 1rem;">
+                                        <label><input type="checkbox" checked onchange="updateCapstoneCapabilities()"> Vision Processing</label>
+                                    </div>
+                                    <div style="margin-bottom: 1rem;">
+                                        <label><input type="checkbox" checked onchange="updateCapstoneCapabilities()"> Natural Language Understanding</label>
+                                    </div>
+                                    <div style="margin-bottom: 1rem;">
+                                        <label><input type="checkbox" onchange="updateCapstoneCapabilities()"> Autonomous Navigation</label>
+                                    </div>
+                                    <div style="margin-bottom: 1rem;">
+                                        <label><input type="checkbox" onchange="updateCapstoneCapabilities()"> Object Manipulation</label>
+                                    </div>
+                                    <div style="margin-bottom: 1rem;">
+                                        <label><input type="checkbox" onchange="updateCapstoneCapabilities()"> Learning from Demonstration</label>
+                                    </div>
+                                </div>
+                                <div id="capstone-status" style="margin-top: 1rem; padding: 1rem; background: #f0f9ff; border-radius: 5px; text-align: center;">
+                                    <strong>Project Configuration:</strong> Basic VLA System
+                                </div>
+                            </div>
+                            
+                            <h3>6.2 System Architecture</h3>
+                            <div class="code-block">
+                                # Main system architecture<br>
+                                class AIRobotSystem:<br>
+                                &nbsp;&nbsp;def __init__(self):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.vision = VisionModule()<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.language = LanguageModule()<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.planner = ActionPlanner()<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.controller = RobotController()<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.memory = ExperienceMemory()<br>
+                                <br>
+                                &nbsp;&nbsp;def execute_task(self, command):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# Process command<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;intent = self.language.understand(command)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;scene = self.vision.capture()<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;plan = self.planner.generate_plan(intent, scene)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;result = self.controller.execute(plan)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.memory.store_experience(command, result)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;return result
+                            </div>
+                            
+                            <h3>6.3 Implementation Steps</h3>
+                            <ol>
+                                <li><strong>Setup Development Environment:</strong>
+                                    <ul>
+                                        <li>Install ROS 2, Gazebo, and necessary libraries</li>
+                                        <li>Set up simulation environment</li>
+                                        <li>Configure development tools and CI/CD pipeline</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Build Core Components:</strong>
+                                    <ul>
+                                        <li>Implement vision processing pipeline</li>
+                                        <li>Develop language understanding module</li>
+                                        <li>Create action planning system</li>
+                                        <li>Build robot control interface</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Integration and Testing:</strong>
+                                    <ul>
+                                        <li>Integrate all components into a unified system</li>
+                                        <li>Test in simulation with various scenarios</li>
+                                        <li>Validate performance metrics</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Deployment and Evaluation:</strong>
+                                    <ul>
+                                        <li>Deploy to physical robot (if available)</li>
+                                        <li>Conduct real-world testing</li>
+                                        <li>Collect feedback and iterate</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                            
+                            <h3>6.4 Best Practices and Deployment</h3>
+                            <p>Key considerations for successful deployment:</p>
+                            <ul>
+                                <li><strong>Safety First:</strong> Implement multiple safety layers</li>
+                                <li><strong>Modular Design:</strong> Keep components independent and testable</li>
+                                <li><strong>Documentation:</strong> Maintain comprehensive documentation</li>
+                                <li><strong>Monitoring:</strong> Implement logging and monitoring systems</li>
+                                <li><strong>Continuous Learning:</strong> Enable system improvement over time</li>
+                            </ul>
+                            
+                            <div style="background: linear-gradient(135deg, #dcfce7, #bbf7d0); padding: 2rem; border-radius: 10px; margin-top: 2rem; text-align: center;">
+                                <h3 style="color: var(--success-color);">🎓 Course Completion Certificate</h3>
+                                <p>Congratulations on completing the Physical AI & Robotics course!</p>
+                                <div style="margin: 1.5rem 0; padding: 1.5rem; background: white; border-radius: 10px; display: inline-block;">
+                                    <h4>Certificate of Completion</h4>
+                                    <p><strong>Student:</strong> Abdul Haque Sheikh</p>
+                                    <p><strong>Student ID:</strong> 000459489</p>
+                                    <p><strong>Course:</strong> Physical AI & Humanoid Robotics</p>
+                                    <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+                                </div>
+                                <button onclick="generateCertificate()" style="padding: 1rem 2rem; background: var(--success-color); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                                    <i class="fas fa-download"></i> Download Certificate
+                                </button>
+                            </div>
+                        </div>
+                    `
+                }
+            ]
+        };
+
+        // Application State
+        let currentState = {
+            activeSection: 'chapters',
+            currentChapter: null,
+            voiceSettings: {
+                active: 'male',
+                speed: 1.0,
+                volume: 1.0
+            },
+            speechSynthesis: null,
+            currentUtterance: null,
+            isSpeaking: false,
+            profileImages: [
+                'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhv37m1iwuPRku5jS47P0YRlcCSMcsNfAoOZYEQYRWfNKFu82D32db_gmdq-YXpxVFi3BKHImARpSnwGKrJ-jbcuWu1Q3RsT8pzd14THqWZ_xbniqVl3MINM7UGoyCvk-SWAZBWihEsDAdV8xexZ3GnS52D_sDcUPAZ80ax8_MLY6fvjgQrPZuDLiLQ2-g/s320/abdul_haque_sheikh_linkeddin_profiles_images_only_0001.jpeg',
+                'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhv37m1iwuPRku5jS47P0YRlcCSMcsNfAoOZYEQYRWfNKFu82D32db_gmdq-YXpxVFi3BKHImARpSnwGKrJ-jbcuWu1Q3RsT8pzd14THqWZ_xbniqVl3MINM7UGoyCvk-SWAZBWihEsDAdV8xexZ3GnS52D_sDcUPAZ80ax8_MLY6fvjgQrPZuDLiLQ2-g/s320/abdul_haque_sheikh_linkeddin_profiles_images_only_0001.jpeg',
+                'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhv37m1iwuPRku5jS47P0YRlcCSMcsNfAoOZYEQYRWfNKFu82D32db_gmdq-YXpxVFi3BKHImARpSnwGKrJ-jbcuWu1Q3RsT8pzd14THqWZ_xbniqVl3MINM7UGoyCvk-SWAZBWihEsDAdV8xexZ3GnS52D_sDcUPAZ80ax8_MLY6fvjgQrPZuDLiLQ2-g/s320/abdul_haque_sheikh_linkeddin_profiles_images_only_0001.jpeg',
+                'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhv37m1iwuPRku5jS47P0YRlcCSMcsNfAoOZYEQYRWfNKFu82D32db_gmdq-YXpxVFi3BKHImARpSnwGKrJ-jbcuWu1Q3RsT8pzd14THqWZ_xbniqVl3MINM7UGoyCvk-SWAZBWihEsDAdV8xexZ3GnS52D_sDcUPAZ80ax8_MLY6fvjgQrPZuDLiLQ2-g/s320/abdul_haque_sheikh_linkeddin_profiles_images_only_0001.jpeg'
+            ],
+            currentProfileIndex: 0,
+            chatHistory: []
+        };
+
+        // Initialize Application
+        function initApp() {
+            loadChapters();
+            initVoiceSynthesis();
+            setupEventListeners();
+            showWelcomeMessage();
+        }
+
+        // Load Chapters
+        function loadChapters() {
+            const chaptersGrid = document.getElementById('chaptersGrid');
+            const progressIndicator = document.getElementById('progressIndicator');
+            
+            chaptersGrid.innerHTML = '';
+            progressIndicator.innerHTML = '';
+            
+            textbookData.chapters.forEach((chapter, index) => {
+                // Create chapter card
+                const chapterCard = document.createElement('div');
+                chapterCard.className = 'chapter-card';
+                chapterCard.innerHTML = `
+                    <img src="https://images.unsplash.com/photo-${1620641788 + index}?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="${chapter.title}" class="chapter-image">
+                    <div class="chapter-content">
+                        <div class="chapter-number" style="background: var(--${chapter.color})">
+                            Chapter ${chapter.id}
+                        </div>
+                        <h3 class="chapter-title">${chapter.title}</h3>
+                        <p class="chapter-description">${chapter.subtitle}</p>
+                        <button class="back-button" onclick="openChapter(${chapter.id})" style="background: var(--${chapter.color})">
+                            <i class="fas fa-book-open"></i> Read Chapter
+                        </button>
+                    </div>
+                `;
+                chaptersGrid.appendChild(chapterCard);
+                
+                // Create progress dot
+                const progressDot = document.createElement('div');
+                progressDot.className = 'progress-dot';
+                if (index === 0) progressDot.classList.add('active');
+                progressDot.onclick = () => openChapter(chapter.id);
+                progressIndicator.appendChild(progressDot);
+            });
+        }
+
+        // Show/Hide Sections
+        function showSection(sectionId) {
+            // Update active tab
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show selected section
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            currentState.activeSection = sectionId;
+            
+            // Stop any ongoing speech
+            stopReading();
+        }
+
+        // Open Chapter
+        function openChapter(chapterId) {
+            const chapter = textbookData.chapters.find(c => c.id === chapterId);
+            if (!chapter) return;
+            
+            currentState.currentChapter = chapterId;
+            
+            // Update UI
+            document.getElementById('chapter-title').innerHTML = `
+                <h2 style="margin: 0;">${chapter.title}</h2>
+                <p style="color: #64748b; margin: 0.5rem 0 0 0;">${chapter.subtitle}</p>
+            `;
+            document.getElementById('chapter-content').innerHTML = chapter.content;
+            
+            // Update progress dots
+            document.querySelectorAll('.progress-dot').forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index === chapterId - 1) {
+                    dot.classList.add('active');
+                }
+            });
+            
+            // Show chapter detail
+            showSection('chapter-detail');
+            
+            // Initialize interactive elements
+            initializeInteractiveElements();
+        }
+
+        // Voice Synthesis Functions
+        function initVoiceSynthesis() {
+            if ('speechSynthesis' in window) {
+                currentState.speechSynthesis = window.speechSynthesis;
+                
+                // Initialize voice settings
+                document.getElementById('speedSlider').addEventListener('input', (e) => {
+                    currentState.voiceSettings.speed = parseFloat(e.target.value);
+                    document.getElementById('speedValue').textContent = currentState.voiceSettings.speed.toFixed(1) + 'x';
+                });
+            } else {
+                console.warn('Speech synthesis not supported');
+                document.getElementById('voicePanel').style.display = 'none';
+            }
+        }
+
+        function setVoice(voiceType) {
+            currentState.voiceSettings.active = voiceType;
+            
+            // Update UI
+            document.querySelectorAll('.voice-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            event.target.closest('.voice-option').classList.add('active');
+            
+            // If currently speaking, restart with new voice
+            if (currentState.isSpeaking && currentState.currentUtterance) {
+                const text = currentState.currentUtterance.text;
+                stopReading();
+                setTimeout(() => speakText(text), 100);
+            }
+        }
+
+        function speakText(text) {
+            if (!currentState.speechSynthesis) {
+                alert('Text-to-speech is not supported in your browser.');
+                return;
+            }
+            
+            // Stop any ongoing speech
+            if (currentState.isSpeaking) {
+                currentState.speechSynthesis.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Configure voice based on selection
+            utterance.rate = currentState.voiceSettings.speed;
+            utterance.volume = currentState.voiceSettings.volume;
+            
+            // Set voice type (simulated - in real implementation, you would select actual voices)
+            if (currentState.voiceSettings.active === 'female') {
+                utterance.pitch = 1.2;
+                utterance.rate = currentState.voiceSettings.speed * 1.1;
+            } else if (currentState.voiceSettings.active === 'male') {
+                utterance.pitch = 0.8;
+                utterance.rate = currentState.voiceSettings.speed * 0.9;
+            } else {
+                utterance.pitch = 1.0;
+            }
+            
+            utterance.onstart = () => {
+                currentState.isSpeaking = true;
+                currentState.currentUtterance = utterance;
+            };
+            
+            utterance.onend = () => {
+                currentState.isSpeaking = false;
+                currentState.currentUtterance = null;
+                document.querySelectorAll('.read-aloud-btn').forEach(btn => {
+                    btn.classList.remove('playing');
+                    btn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                });
+            };
+            
+            utterance.onerror = (event) => {
+                console.error('Speech synthesis error:', event);
+                currentState.isSpeaking = false;
+                currentState.currentUtterance = null;
+            };
+            
+            currentState.speechSynthesis.speak(utterance);
+        }
+
+        function readSection(button) {
+            const section = button.closest('.section-content');
+            const text = extractTextFromElement(section);
+            
+            // Update button state
+            document.querySelectorAll('.read-aloud-btn').forEach(btn => {
+                btn.classList.remove('playing');
+                btn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            });
+            
+            button.classList.add('playing');
+            button.innerHTML = '<i class="fas fa-pause"></i>';
+            
+            speakText(text);
+        }
+
+        function readCurrentSection() {
+            const section = document.querySelector('.section-content');
+            if (section) {
+                const text = extractTextFromElement(section);
+                speakText(text);
+            }
+        }
+
+        function pauseReading() {
+            if (currentState.speechSynthesis && currentState.isSpeaking) {
+                if (currentState.speechSynthesis.speaking && !currentState.speechSynthesis.paused) {
+                    currentState.speechSynthesis.pause();
+                    document.querySelectorAll('.read-aloud-btn.playing').forEach(btn => {
+                        btn.innerHTML = '<i class="fas fa-play"></i>';
+                    });
+                }
+            }
+        }
+
+        function stopReading() {
+            if (currentState.speechSynthesis) {
+                currentState.speechSynthesis.cancel();
+                currentState.isSpeaking = false;
+                currentState.currentUtterance = null;
+                document.querySelectorAll('.read-aloud-btn').forEach(btn => {
+                    btn.classList.remove('playing');
+                    btn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                });
+            }
+        }
+
+        function extractTextFromElement(element) {
+            // Remove buttons and other interactive elements
+            const clone = element.cloneNode(true);
+            clone.querySelectorAll('button, .interactive-element, .code-block').forEach(el => el.remove());
+            return clone.textContent.trim();
+        }
+
+        // Voice Panel Controls
+        function toggleVoicePanel() {
+            const panel = document.getElementById('voicePanel');
+            panel.classList.toggle('active');
+        }
+
+        // Chatbot Functions
+        function toggleChatbot() {
+            const chatbot = document.getElementById('chatbot');
+            chatbot.classList.toggle('active');
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addChatMessage('user', message);
+            input.value = '';
+            
+            // Generate AI response
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addChatMessage('assistant', response);
+                
+                // Speak the response if voice is enabled
+                if (!currentState.isSpeaking) {
+                    speakText(response);
+                }
+            }, 1000);
+        }
+
+        function handleChatInput(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function addChatMessage(sender, text) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.textContent = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            // Store in history
+            currentState.chatHistory.push({ sender, text, timestamp: new Date() });
+        }
+
+        function generateAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Check for chapter references
+            for (const chapter of textbookData.chapters) {
+                if (lowerMessage.includes(chapter.title.toLowerCase()) || 
+                    lowerMessage.includes(`chapter ${chapter.id}`)) {
+                    return `For detailed information about ${chapter.title}, please read Chapter ${chapter.id}. You can use the voice assistant to have it read aloud with different voice options (male/female/neutral).`;
+                }
+            }
+            
+            // Check for specific topics
+            if (lowerMessage.includes('voice') || lowerMessage.includes('speak') || lowerMessage.includes('audio')) {
+                return `You can use the voice assistant (top-right panel) to have any section read aloud. Choose from male, female, or neutral voices, and adjust the speech speed.`;
+            }
+            
+            if (lowerMessage.includes('profile') || lowerMessage.includes('abdul') || lowerMessage.includes('author')) {
+                return `This interactive textbook was created by Abdul Haque Sheikh (GIAIC Student ID: 000459489). Click on the profile image to cycle through different pictures.`;
+            }
+            
+            if (lowerMessage.includes('help') || lowerMessage.includes('what can you do')) {
+                return `I can help you with:\n1. Explaining textbook content\n2. Reading sections aloud with different voices\n3. Navigating between chapters\n4. Answering questions about Physical AI and Robotics\n5. Running interactive simulations`;
+            }
+            
+            // Default responses
+            const responses = [
+                "That's an interesting question about Physical AI. Would you like me to read a specific section for more details?",
+                "I can help you understand that concept better. Which chapter would you like to explore?",
+                "Try using the interactive elements in each chapter to experiment with the concepts you're learning about.",
+                "Would you like me to read the current section aloud with a different voice option?",
+                "You can navigate through chapters using the tabs above or ask me specific questions about the content."
+            ];
+            
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // Profile Image Cycling
+        function cycleProfileImage() {
+            const profileImage = document.querySelector('.profile-image');
+            currentState.currentProfileIndex = (currentState.currentProfileIndex + 1) % currentState.profileImages.length;
+            profileImage.src = currentState.profileImages[currentState.currentProfileIndex];
+            
+            // Add animation effect
+            profileImage.style.transform = 'scale(1.1) rotate(5deg)';
+            setTimeout(() => {
+                profileImage.style.transform = 'scale(1) rotate(0deg)';
+            }, 300);
+        }
+
+        // Interactive Elements
+        function initializeInteractiveElements() {
+            // Initialize any chapter-specific interactive elements
+            const chapter = textbookData.chapters.find(c => c.id === currentState.currentChapter);
+            if (chapter && chapter.id === 1) {
+                // Initialize Chapter 1 interactive elements
+            }
+        }
+
+        function simulatePerception(type) {
+            const output = document.getElementById('perception-output');
+            let message = '';
+            
+            switch(type) {
+                case 'camera':
+                    message = '📷 Camera: Detected 3 objects - red block (30cm), blue sphere (45cm), green cube (60cm)';
+                    break;
+                case 'lidar':
+                    message = '📡 LIDAR: Generated 3D point cloud with 10,240 points. Obstacle detected at 2.3m, 45°';
+                    break;
+                case 'imu':
+                    message = '🎯 IMU: Robot orientation - Roll: 2.3°, Pitch: -1.7°, Yaw: 45.2°. Acceleration: 0.2 m/s²';
+                    break;
+            }
+            
+            output.innerHTML = message;
+            output.style.display = 'block';
+        }
+
+        function updateJoint(joint, value) {
+            document.getElementById(`${joint}Value`).textContent = `${value}°`;
+            const poseStatus = document.getElementById('poseStatus');
+            
+            if (joint === 'shoulder' && Math.abs(value) > 45) {
+                poseStatus.textContent = 'Extended';
+            } else if (joint === 'elbow' && value > 90) {
+                poseStatus.textContent = 'Flexed';
+            } else {
+                poseStatus.textContent = 'Neutral';
+            }
+        }
+
+        function simulateROSTopic() {
+            const simulationDiv = document.getElementById('ros-simulation');
+            simulationDiv.innerHTML = `
+                <strong>Topic Communication Simulation:</strong><br>
+                📤 Perception Node → Published: /camera/image<br>
+                📥 Planning Node ← Received: /camera/image<br>
+                🧠 Planning processed image data<br>
+                📤 Planning Node → Published: /plan<br>
+                📥 Control Node ← Received: /plan<br>
+                🤖 Control executing movement commands<br>
+                ✅ Communication successful!
+            `;
+            simulationDiv.style.display = 'block';
+        }
+
+        function updateSimulation() {
+            const envType = document.getElementById('envType').value;
+            const robotModel = document.getElementById('robotModel').value;
+            const preview = document.getElementById('simulation-preview');
+            
+            let environment = '';
+            let robot = '';
+            
+            switch(envType) {
+                case 'indoor': environment = '🏢 Indoor Office'; break;
+                case 'outdoor': environment = '🌳 Outdoor Terrain'; break;
+                case 'factory': environment = '🏭 Factory Floor'; break;
+                case 'lab': environment = '🔬 Research Lab'; break;
+            }
+            
+            switch(robotModel) {
+                case 'humanoid': robot = '🤖 Humanoid'; break;
+                case 'mobile': robot = '🚗 Mobile Robot'; break;
+                case 'manipulator': robot = '🦾 Manipulator Arm'; break;
+                case 'drone': robot = '🚁 Aerial Drone'; break;
+            }
+            
+            preview.innerHTML = `
+                <div>
+                    <i class="fas fa-robot fa-3x"></i>
+                    <p style="margin-top: 0.5rem;">
+                        ${environment}<br>
+                        ${robot}<br>
+                        <small>Simulation Environment Ready</small>
+                    </p>
+                </div>
+            `;
+        }
+
+        function processVLACommand() {
+            const command = document.getElementById('vlaCommand').value;
+            const output = document.getElementById('vla-output');
+            
+            if (!command) return;
+            
+            let response = '';
+            
+            if (command.toLowerCase().includes('pick up') || command.toLowerCase().includes('grab')) {
+                response = `🤖 Processing: "${command}"<br>
+                👁️ Vision: Identified target object - red block<br>
+                💭 Planning: Generating pick-up trajectory<br>
+                🦾 Action: Moving to position (x: 0.5m, y: 0.3m, z: 0.1m)<br>
+                ✋ Executing: Gripper closing... Object grasped!`;
+            } else if (command.toLowerCase().includes('move to') || command.toLowerCase().includes('go to')) {
+                response = `🤖 Processing: "${command}"<br>
+                🗺️ Navigation: Calculating optimal path<br>
+                🚶 Action: Starting movement sequence<br>
+                ✅ Status: Moving to target location`;
+            } else {
+                response = `🤖 Processing: "${command}"<br>
+                📝 Understanding: Command parsed successfully<br>
+                ⚡ Action: Executing task...<br>
+                ✅ Status: Task completed`;
+            }
+            
+            output.innerHTML = response;
+            output.style.display = 'block';
+        }
+
+        function updateCapstoneCapabilities() {
+            const checkboxes = document.querySelectorAll('#capstone-status + .interactive-element input[type="checkbox"]:checked');
+            const count = checkboxes.length;
+            const status = document.getElementById('capstone-status');
+            
+            let level = '';
+            if (count <= 2) {
+                level = 'Basic VLA System';
+            } else if (count <= 4) {
+                level = 'Advanced Robot System';
+            } else {
+                level = 'Full AI-Robot Pipeline';
+            }
+            
+            status.innerHTML = `<strong>Project Configuration:</strong> ${level} (${count}/5 capabilities enabled)`;
+        }
+
+        function generateCertificate() {
+            const certificate = `
+                Certificate of Completion
+                Physical AI & Humanoid Robotics
+                
+                Awarded to: Abdul Haque Sheikh
+                Student ID: 000459489
+                
+                Date: ${new Date().toLocaleDateString()}
+                
+                This certifies successful completion of all 6 chapters
+                covering Physical AI fundamentals, Humanoid Robotics,
+                ROS 2, Digital Twins, VLA Systems, and Capstone Project.
+                
+                Congratulations on your achievement!
+            `;
+            
+            // Create download link
+            const blob = new Blob([certificate], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Physical_AI_Certificate_Abdul_Haque_Sheikh.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('Certificate downloaded! Check your downloads folder.');
+        }
+
+        function showWelcomeMessage() {
+            setTimeout(() => {
+                if (!localStorage.getItem('welcomeShown')) {
+                    speakText('Welcome to the Interactive Physical AI and Robotics Textbook by Abdul Haque Sheikh. Use the voice assistant to have any section read aloud with different voice options.');
+                    localStorage.setItem('welcomeShown', 'true');
+                }
+            }, 1500);
+        }
+
+        function setupEventListeners() {
+            // Voice panel toggle
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.key === 'v') {
+                    toggleVoicePanel();
+                }
+                if (e.ctrlKey && e.key === 'c') {
+                    toggleChatbot();
+                }
+            });
+            
+            // Close panels when clicking outside
+            document.addEventListener('click', (e) => {
+                const voicePanel = document.getElementById('voicePanel');
+                const chatbot = document.getElementById('chatbot');
+                
+                if (!voicePanel.contains(e.target) && !e.target.closest('.voice-btn')) {
+                    voicePanel.classList.remove('active');
+                }
+                
+                if (!chatbot.contains(e.target) && !e.target.closest('.chatbot-toggle')) {
+                    chatbot.classList.remove('active');
+                }
+            });
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
